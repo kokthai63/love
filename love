@@ -1,0 +1,89 @@
+index.html
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>มีไรจะบอก💖</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ffd6e8, #ffeef5);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            width: 320px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #ff5c8a;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        button {
+            background: #ff5c8a;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #ff3d75;
+        }
+
+        .message {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #ff3d75;
+            min-height: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>💌 มีไรจะบอก </h1>
+       <h2>แต่ใสชื่อมาก่อนสิ</h2>
+    <input type="text" id="name" placeholder="ใส่ชื่อเลยยย💕">
+    <br>
+    <button onclick="sendLove()">กดเลยยย</button>
+    <div class="message" id="msg"></div>
+</div>
+
+<script>
+    function sendLove() {
+        const name = document.getElementById("name").value || "เธอ";
+        const messages = [
+            `รัก${name}มากๆ❤️`,
+	        `${name}น่ารักที่สุดเลย❤️`,
+            `${name}คือกำลังใจของเรานะ💕`,
+            `กินข้าวยังจ๊ะ${name}🥰`,
+            `${name}คือคนพิเศษที่สุดเลย💓`
+        ];
+
+        const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+        document.getElementById("msg").innerText = randomMsg;
+    }
+</script>
+
+</body>
+</html>
